@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/wm/INTACT-SADL/.venv/bin/python",
+    "-u",
+    "/wm/INTACT-SADL/src/train_mixed.py",
+    "--matrix",
+    "/wm/INTACT-SADL/training/20261203_paired_batch256/matrix.single_gpu.json",
+    "--cell",
+    "INTACT_4T_S1895",
+    "--datasets",
+    "/wm/INTACT-SADL/datasets.json",
+    "--output",
+    "/wm/INTACT-SADL/training/20261203_five_seed_batch256/train/INTACT_4T_S1895"
+  ],
+  "cwd": "/wm/INTACT-SADL",
+  "started_at": "2026-12-03T18:44:09.046603+08:00",
+  "allocator": "expandable_segments:True"
+}

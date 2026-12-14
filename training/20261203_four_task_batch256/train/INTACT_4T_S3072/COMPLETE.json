@@ -1,0 +1,9 @@
+{
+  "cell": "INTACT_4T_S3072",
+  "optimizer_steps": 22782,
+  "total_windows": 5832000,
+  "elapsed_seconds": 64966.589186445926,
+  "export_dir": "/wm/INTACT-SADL/training/20261203_four_task_batch256/train/INTACT_4T_S3072/exports",
+  "pbn": false,
+  "parameter_ema": false
+}

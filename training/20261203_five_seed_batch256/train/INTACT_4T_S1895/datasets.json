@@ -1,0 +1,38 @@
+[
+  {
+    "task": "pusht",
+    "path": "/wm/lewm-infer/artifacts/swm/datasets/pusht_expert_train.h5",
+    "size": 46300921856,
+    "mtime_ns": 1796218701553637991,
+    "total_windows": 1608021,
+    "train_windows": 1447219,
+    "split_seed": 1895
+  },
+  {
+    "task": "cube",
+    "path": "/wm/lewm-infer/artifacts/swm/datasets/ogbench/cube_single_expert.h5",
+    "size": 101942558720,
+    "mtime_ns": 1796228457047769240,
+    "total_windows": 1620000,
+    "train_windows": 1458000,
+    "split_seed": 1995
+  },
+  {
+    "task": "reacher",
+    "path": "/wm/lewm-infer/artifacts/swm/datasets/dmc/reacher_random.h5",
+    "size": 98905882624,
+    "mtime_ns": 1796222575974506852,
+    "total_windows": 1620000,
+    "train_windows": 1458000,
+    "split_seed": 2095
+  },
+  {
+    "task": "tworoom",
+    "path": "/wm/lewm-infer/artifacts/swm/datasets/tworoom.h5",
+    "size": 12775849984,
+    "mtime_ns": 1796216015308379858,
+    "total_windows": 530873,
+    "train_windows": 477786,
+    "split_seed": 2195
+  }
+]
