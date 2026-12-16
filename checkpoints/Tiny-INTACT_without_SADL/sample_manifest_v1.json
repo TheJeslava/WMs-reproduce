@@ -1,0 +1,97 @@
+{
+  "format": "tiny-intact-sample-manifest-v1",
+  "run": "INTACT_4T_S3072",
+  "seed": 3072,
+  "tasks": [
+    "pusht",
+    "cube",
+    "reacher",
+    "tworoom"
+  ],
+  "global_batch": 64,
+  "optimizer_steps": 91125,
+  "total_sample_windows_in_order": 5832000,
+  "frames_per_sample": 8,
+  "frameskip": 5,
+  "raw_window_span": 40,
+  "clip_index_rule": "Episodes in HDF5 stored order; for each episode length L >= raw_window_span, its local clips are start=0..L-raw_window_span inclusive. Clip enumeration is episode-major, then ascending start.",
+  "task_index_order": "pusht=0,cube=1,reacher=2,tworoom=3 (src/protocol.py FOUR).",
+  "global_order_meaning": "For optimizer step s, select global_order[s*global_batch:(s+1)*global_batch]. Each value is an index in the concatenation of per-task training subsets in task_index_order. Use global_offsets to recover task and subset slot; use task_{name}_train_clip_indices[subset_slot] to recover the original per-task clip index; map that clip index to (episode_id,start_step) using task_{name}_episode_lengths and raw_window_span.",
+  "validation_meaning": "task_{name}_val_clip_indices contains original per-task clip indices assigned to the random window-level validation split; it is supplied for exact split reconstruction but is not guaranteed episode-disjoint from training.",
+  "dataset_files": {
+    "pusht": {
+      "basename": "pusht_expert_train.h5",
+      "bytes": 46300921856,
+      "episodes": 18685,
+      "raw_rows": 2336736,
+      "clip_count_before_split": 1608021,
+      "episodes_with_zero_train_windows": 0,
+      "strict_episode_holdout_ids": [],
+      "verified_source_archive_sha256": "7cfbd6d90fa2f27876379a5ff169715a36ed82edbda64f9e5b5bfa34d212f318"
+    },
+    "cube": {
+      "basename": "cube_single_expert.h5",
+      "bytes": 101942558720,
+      "episodes": 10000,
+      "raw_rows": 2010000,
+      "clip_count_before_split": 1620000,
+      "episodes_with_zero_train_windows": 0,
+      "strict_episode_holdout_ids": [],
+      "verified_source_archive_sha256": "3725d6a01abd492164441ef0a27e588f52b94a118fab56b96987b1a34a6c2600"
+    },
+    "reacher": {
+      "basename": "reacher.h5",
+      "bytes": 98905882624,
+      "episodes": 10000,
+      "raw_rows": 2010000,
+      "clip_count_before_split": 1620000,
+      "episodes_with_zero_train_windows": 0,
+      "strict_episode_holdout_ids": [],
+      "verified_source_archive_sha256": "4ff2385e49712caa89f21b8e0a246e2614b621d3f22cf2d1224d845e879a1cc2"
+    },
+    "tworoom": {
+      "basename": "tworoom.h5",
+      "bytes": 12775849984,
+      "episodes": 10000,
+      "raw_rows": 920809,
+      "clip_count_before_split": 530873,
+      "episodes_with_zero_train_windows": 3,
+      "strict_episode_holdout_ids": [
+        4361,
+        6474,
+        7399
+      ],
+      "verified_source_archive_sha256": "494b1a02f0765cd9a0d9daf1786c419ced1009977fc45d01e3158932f8d080ca"
+    }
+  },
+  "split_seeds": {
+    "pusht": 3072,
+    "cube": 3172,
+    "reacher": 3272,
+    "tworoom": 3372
+  },
+  "task_train_lengths": {
+    "pusht": 1447219,
+    "cube": 1458000,
+    "reacher": 1458000,
+    "tworoom": 477786
+  },
+  "task_val_lengths": {
+    "pusht": 160802,
+    "cube": 162000,
+    "reacher": 162000,
+    "tworoom": 53087
+  },
+  "global_offsets": {
+    "pusht": 0,
+    "cube": 1447219,
+    "reacher": 2905219,
+    "tworoom": 4363219
+  },
+  "global_order_dtype": "uint32",
+  "npz_file": "sample_manifest_v1.npz",
+  "npz_bytes": 36728303,
+  "npz_sha256": "c08e67d7d9075d890d8f5eac277ac07f0bf2298f5f97d9432490451ba0cce94e",
+  "strict_episode_holdout_note": "A test set with no training windows from the same episode can only use these IDs. This split leaves 0 such episodes for pusht/cube/reacher and 3 for tworoom; the existing run therefore does not provide a meaningful four-task episode-disjoint test set.",
+  "dataset_identity_note": "The source archive SHA-256 values identify the official compressed inputs used for deployment. HDF5 byte sizes and episode counts are recorded above; HDF5 full-file hashing was omitted because reading all ~260 GB on this host is prohibitively slow."
+}

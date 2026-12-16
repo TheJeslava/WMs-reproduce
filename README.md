@@ -64,6 +64,12 @@ SHA-256 of the included weight file:
 
 `provenance.json`, `contract.json`, `effective_model.json`, and `budget.json` in the checkpoint directory record the origin and recipe. Optimizer state, datasets, downloaded official weights, deployment controllers, smoke-test scripts and historical experiment logs are not included in this branch's working tree.
 
+## Exact samples used by training
+
+`sample_manifest_v1.npz` and its companion `sample_manifest_v1.json` record the exact training/validation window IDs, per-episode lengths, and the complete 5,832,000-window input order. The JSON documents the arrays and mapping. For each task, convert a per-task clip ID to `(episode_id, start_step)` by enumerating episodes in HDF5 order and assigning `max(episode_length - 40 + 1, 0)` consecutive clips to each episode; starts within an episode run from 0 upward. `global_order` indexes the concatenation of the task train subsets in PushT/Cube/Reacher/TwoRoom order; use `global_offsets`, then the task's `train_clip_indices`, to recover each sample.
+
+The included validation indices are absent from the training sample list, but they are a random **window-level** split: windows can overlap in frames and share an episode with training. A strict whole-episode holdout from this completed run is effectively unavailable: no eligible PushT, Cube or Reacher episode has zero training windows, and only three TwoRoom episodes do. Use a newly trained run with episode-level splits for a meaningful four-task held-out test. Dataset file sizes, episode counts and verified source-archive SHA-256 values are in the manifest; the dataset files themselves are not included.
+
 Batch 64 changes the optimizer update count and BatchNorm population relative to batch 256. The original window-based 90/10 split is retained; the model has not been validated on an episode-disjoint holdout, so training-trajectory evaluations should not be interpreted as unseen-trajectory generalization.
 
 See [docs/TRAINING.md](docs/TRAINING.md) for run outputs and loading the exported model. The inherited source remains covered by [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
