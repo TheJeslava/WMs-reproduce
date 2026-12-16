@@ -38,6 +38,6 @@ model.load_state_dict(torch.load(folder / 'weights_epoch_1.pt', map_location='cp
 model.eval()
 ```
 
-Use the selected task's `action_stats.json` for action normalization. Full environment evaluation helpers are omitted from this branch as requested.
+Use the selected task's `action_stats.json` for action normalization. The environment inference entry point is `evaluate.py`; see the README for the four-task Direct evaluation command.
 
 The preserved training split is over windows, not episodes; train/validation windows may come from the same trajectory and overlap. This checkpoint does not establish unseen-episode generalization.
