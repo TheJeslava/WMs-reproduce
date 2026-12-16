@@ -1,0 +1,132 @@
+{
+  "format": "sample split indices for INTACT+SADL",
+  "sample_id_definition": "zero-based row index in the configured stable_worldmodel HDF5Dataset window sequence (after its clip/window filtering); not an episode ID or raw frame index",
+  "arrays_file": "sample_splits.npz",
+  "array_keys": "seed{seed}_{task}_train / seed{seed}_{task}_heldout; seed3072_{task}_common_test is the common held-out subset; int32 row indices",
+  "split": "torch.randperm(total_windows, generator=torch.Generator().manual_seed(split_seed)); train is first ceil(0.9*N), heldout is remainder",
+  "torch_version": "2.6.0+cu124",
+  "window": {
+    "frames": 8,
+    "frame_skip": 5,
+    "history_size": 3
+  },
+  "common_test": "seed3072_{task}_common_test contains the intersection of heldout IDs for seeds 3072 and 1895; it avoids training windows for both included checkpoints",
+  "heldout_usage": "Heldout windows were not used for optimizer updates. Reserve them for testing or subdivide them into validation/test before any model selection; do not use them to claim an independent episode-level test because windows may overlap temporally.",
+  "runs": {
+    "3072": {
+      "config": "four_task_batch256",
+      "tasks": {
+        "pusht": {
+          "dataset_file": "pusht_expert_train.h5",
+          "total_windows": 1608021,
+          "train_windows": 1447219,
+          "heldout_windows": 160802,
+          "split_seed": 3072,
+          "split_sha256_train_order": "6cf25020445764bd552e415e8e549aa2637e942d0dbfa1ccc838a4dadca49921",
+          "split_sha256_heldout_order": "bdb6e7423fa7127274bb8c56475d07993abd0ede3c5671841a481ba0897ba990"
+        },
+        "cube": {
+          "dataset_file": "cube_single_expert.h5",
+          "total_windows": 1620000,
+          "train_windows": 1458000,
+          "heldout_windows": 162000,
+          "split_seed": 3172,
+          "split_sha256_train_order": "c6baa238a4b68f5b470807849b8a6f6d5995e8fee1c097a69b7dcf25bb87409c",
+          "split_sha256_heldout_order": "88d12f6b39f31c0f2f4a90cd757b17b71708ae399764c3afe1e0a0363290171e"
+        },
+        "reacher": {
+          "dataset_file": "reacher_random.h5",
+          "total_windows": 1620000,
+          "train_windows": 1458000,
+          "heldout_windows": 162000,
+          "split_seed": 3272,
+          "split_sha256_train_order": "76706fb7e4ff6c19f15400859efb03632abd5ba12a6879e205b322c5e96c8249",
+          "split_sha256_heldout_order": "5dd3223537c1d8a3319b8cc2cb3fc7b94b557370d3dfabe628599f6e886cb1d5"
+        },
+        "tworoom": {
+          "dataset_file": "tworoom.h5",
+          "total_windows": 530873,
+          "train_windows": 477786,
+          "heldout_windows": 53087,
+          "split_seed": 3372,
+          "split_sha256_train_order": "6199426a49b6e1cc5d130e28ac31c1360809a6183721cd0a2dfb7860748fad67",
+          "split_sha256_heldout_order": "d85fe4c71cde0ab313b55e3a288f2a2ff3092071fd697649784e25e18e40db4f"
+        }
+      }
+    },
+    "1895": {
+      "config": "five_seed_batch256",
+      "tasks": {
+        "pusht": {
+          "dataset_file": "pusht_expert_train.h5",
+          "total_windows": 1608021,
+          "train_windows": 1447219,
+          "heldout_windows": 160802,
+          "split_seed": 1895,
+          "split_sha256_train_order": "afd16e3bd78bdea6bef476ec5202aad13128412a641d95b07c2f4afda3ffdf92",
+          "split_sha256_heldout_order": "d4c85af0067f28ae0ca78fa81540852180cb4db52820f987c50ddc6718168dbe"
+        },
+        "cube": {
+          "dataset_file": "cube_single_expert.h5",
+          "total_windows": 1620000,
+          "train_windows": 1458000,
+          "heldout_windows": 162000,
+          "split_seed": 1995,
+          "split_sha256_train_order": "48e4acc77875dd03605191d0d53fd1302797a7bfa7b97df299f5c14752c9d831",
+          "split_sha256_heldout_order": "838c9d465b71388c21eb110fbeb74c550dd100b3fc241c8292af9970649a192d"
+        },
+        "reacher": {
+          "dataset_file": "reacher_random.h5",
+          "total_windows": 1620000,
+          "train_windows": 1458000,
+          "heldout_windows": 162000,
+          "split_seed": 2095,
+          "split_sha256_train_order": "1764e17a034903649c9d48f2e907c6d127bc90539db2a77cc09a40e2fc901d47",
+          "split_sha256_heldout_order": "fd380da1dc8e648aa022a777b58f882062c95465f79c84bc3693f3d40364466b"
+        },
+        "tworoom": {
+          "dataset_file": "tworoom.h5",
+          "total_windows": 530873,
+          "train_windows": 477786,
+          "heldout_windows": 53087,
+          "split_seed": 2195,
+          "split_sha256_train_order": "37f41509ddd6d5eb42a8a8101b81bf7c04f8f5c6177ec6e1a2890d8dabfa48a1",
+          "split_sha256_heldout_order": "e6d2038b71322aa4d28239a4b23abb5aacbc1c995985fcd04f35bbf32724cc2e"
+        }
+      }
+    }
+  },
+  "datasets": {
+    "pusht": {
+      "file": "pusht_expert_train.h5",
+      "source_path_at_training": "/wm/lewm-infer/artifacts/swm/datasets/pusht_expert_train.h5",
+      "bytes": 46300921856,
+      "mtime_ns_at_training": 1796218701553637991,
+      "common_test_windows_for_both_seeds": 16090
+    },
+    "cube": {
+      "file": "cube_single_expert.h5",
+      "source_path_at_training": "/wm/lewm-infer/artifacts/swm/datasets/ogbench/cube_single_expert.h5",
+      "bytes": 101942558720,
+      "mtime_ns_at_training": 1796228457047769240,
+      "common_test_windows_for_both_seeds": 16332
+    },
+    "reacher": {
+      "file": "reacher_random.h5",
+      "source_path_at_training": "/wm/lewm-infer/artifacts/swm/datasets/dmc/reacher_random.h5",
+      "bytes": 98905882624,
+      "mtime_ns_at_training": 1796222575974506852,
+      "common_test_windows_for_both_seeds": 16412
+    },
+    "tworoom": {
+      "file": "tworoom.h5",
+      "source_path_at_training": "/wm/lewm-infer/artifacts/swm/datasets/tworoom.h5",
+      "bytes": 12775849984,
+      "mtime_ns_at_training": 1796216015308379858,
+      "common_test_windows_for_both_seeds": 5325
+    }
+  },
+  "limitations": "Original audit identified datasets by path, byte size, and mtime only; no full-content SHA-256 was recorded. Match both the exact source file and the dataset/window-reader version before applying row IDs. The source files themselves are not bundled.",
+  "arrays_file_bytes": 34607287,
+  "arrays_file_sha256": "e21d155226f64793e29e639d27233ed57523034110bf1b57d753b67586ce1570"
+}
