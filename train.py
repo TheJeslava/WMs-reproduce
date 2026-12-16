@@ -1,6 +1,6 @@
-"""Train one cell. Each cell runs on 4 GPUs with 64 windows per GPU (global batch 256).
+"""Train one cell. The local reproduction uses one GPU and global batch 64.
 
-    python train.py --cell INTACT_4T_S3072 --gpus 0,1,2,3 --datasets datasets.json
+    python train.py --cell INTACT_4T_S3072 --gpus 0 --datasets datasets.json
 
 Cells are listed in src/matrix.json; see docs/TRAINING.md. Outputs go to runs/<cell>/ (contract.json,
 metrics.jsonl, last.ckpt, exports/<task>/). Re-running the same command resumes from last.ckpt.
@@ -18,12 +18,14 @@ ROOT = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cell', required=True)
-    parser.add_argument('--gpus', required=True, help='four comma-separated GPU indices')
+    parser.add_argument('--gpus', required=True, help='comma-separated GPU indices matching the selected cell')
     parser.add_argument('--datasets', type=Path, required=True)
     parser.add_argument('--runs', type=Path, default=ROOT / 'runs')
     args = parser.parse_args()
-    if len(args.gpus.split(',')) != 4:
-        parser.error('--gpus needs four GPU indices')
+    import json
+    cell = json.loads((ROOT / 'src' / 'matrix.json').read_text())[args.cell]
+    if len(args.gpus.split(',')) != cell['world_size']:
+        parser.error(f"{args.cell} needs {cell['world_size']} GPU(s), matching the cell configuration")
     run = args.runs.resolve() / args.cell
     if (run / 'COMPLETE.json').exists():
         print(f'{args.cell} is already complete: {run}')
@@ -38,7 +40,7 @@ def main():
         env.update(NCCL_P2P_DISABLE='1', NCCL_IB_DISABLE='1', NCCL_SHM_DISABLE='1', NCCL_NET='Socket',
                    NCCL_ALGO='Ring', NCCL_PROTO='Simple', NCCL_SOCKET_IFNAME='lo',
                    NCCL_CUMEM_ENABLE='0', NCCL_CUMEM_HOST_ENABLE='0')
-    command = [sys.executable, '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=4',
+    command = [sys.executable, '-m', 'torch.distributed.run', '--standalone', f"--nproc_per_node={cell['world_size']}",
                str(ROOT / 'src' / 'train_mixed.py'), '--cell', args.cell,
                '--datasets', str(args.datasets.resolve()), '--output', str(run)]
     if (run / 'last.ckpt').exists():

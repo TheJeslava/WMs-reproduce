@@ -11,7 +11,7 @@ def configure(model):
     from sadl_portable import configure_portable_mlp
     from sadl_patch import configure_uint8_patch
     configure_whole_encoder(model, replay='attention', bf16_residual=True,
-                            cuda_graphs=False, attention='portable')
+                            cuda_graphs=False, attention='portable', compile_encoder=False)
     configure_portable_mlp(model, recompute=True)
     configure_uint8_patch(model, implementation='gemm')
     configure_capacity_async_checks()

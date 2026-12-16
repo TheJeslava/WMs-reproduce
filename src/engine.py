@@ -197,7 +197,18 @@ class MixedModel(nn.Module):
         with torch.random.fork_rng(devices=devices):
             torch.manual_seed(self.contract['seed'] + 1_000_000 + step)
             with torch.autocast(device_type=h.device.type, enabled=False):
-                result = self.regularizer(h.float(), z.float().transpose(0, 1))
+                if self.contract['sadl_weight'] == 0:
+                    sigreg = self.regularizer.output_regularizer(z.float().transpose(0, 1))
+                    weighted_sigreg = self.contract['sigreg_weight'] * sigreg
+                    result = {
+                        'loss': weighted_sigreg,
+                        'sigreg_loss': sigreg.detach(),
+                        'sigreg_potential': weighted_sigreg.detach(),
+                        'rvp_loss': sigreg.new_zeros(()),
+                        'sadl_disabled': sigreg.new_ones(()),
+                    }
+                else:
+                    result = self.regularizer(h.float(), z.float().transpose(0, 1))
         return result
 
     def regularization(self, h, z, step, positions):

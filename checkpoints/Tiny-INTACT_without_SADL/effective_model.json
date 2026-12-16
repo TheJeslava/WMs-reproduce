@@ -1,0 +1,58 @@
+{
+  "parameters": 8990716,
+  "shared_models": 1,
+  "task_specific_parameters": false,
+  "downstream": "transformer_mlp",
+  "execution": {
+    "path": "portable",
+    "encoder": {
+      "replay": "attention",
+      "cuda_graphs": false,
+      "autotune": false,
+      "bf16_residual": true,
+      "attention": "portable",
+      "precision_casts": true,
+      "retained_layers": [],
+      "retention_policy": "none",
+      "checkpoint_group_size": 1,
+      "save_norm": false,
+      "packed_qkv": false,
+      "frame_group_size": 0,
+      "frame_group_fp32_grad": false,
+      "retain_norm_statistics": false,
+      "compile_group_size": 0
+    },
+    "mlp": {
+      "backend": "torch_inductor_cublas",
+      "layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "activation": "erf_gelu",
+      "preactivation_recompute": true,
+      "optional_cuda_packages": false
+    },
+    "attention": "Flash-only (portable fallback explicitly disabled)",
+    "predictor": "batched causal windows",
+    "actor": "paired local/goal forward",
+    "sigreg": "published streaming trigonometric recomputation",
+    "unchanged": "parameter ownership of encoder and visual projector; losses and BN population",
+    "fast_path": false,
+    "reason": "sm80, flash-attn-4 missing"
+  },
+  "actual_sigreg_weight": 0.015,
+  "actual_sadl_weight": 0.0,
+  "normalization": "one SyncBN population over the global batch, grouped by window position before sharding",
+  "history": 3,
+  "frames": 8,
+  "frameskip": 5
+}

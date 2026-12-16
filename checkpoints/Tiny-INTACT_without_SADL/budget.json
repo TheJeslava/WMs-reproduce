@@ -1,0 +1,16 @@
+{
+  "total_windows": 5832000,
+  "optimizer_steps": 91125,
+  "warmup_steps": 911,
+  "first_update_lr": 0.0,
+  "last_update_lr": 1.5158696520245485e-13,
+  "terminal_schedule_lr": 0.0,
+  "unique_train_windows": 4841005,
+  "epoch_definition": "largest_task_once_with_smaller_task_repeats",
+  "expected_task_windows": [
+    1458000,
+    1458000,
+    1458000,
+    1458000
+  ]
+}

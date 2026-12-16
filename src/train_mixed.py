@@ -346,9 +346,11 @@ def run(args):
                     stream.write(json.dumps(row) + '\n')
                 atomic_json(out / 'progress.json', row)
                 print(json.dumps(row), flush=True)
-        if (step + 1) % c['checkpoint_every'] == 0 or step + 1 == sampler.steps:
+        if step == start or (step + 1) % c['checkpoint_every'] == 0 or step + 1 == sampler.steps:
             save_state(out, model, optimizer, c, identities, step + 1,
                        prior_elapsed + time.perf_counter() - started, rank, world, counts)
+            if rank == 0:
+                print(f'CHECKPOINT_SAVED step={step + 1} path={out / "last.ckpt"}', flush=True)
     expected = torch.tensor(expected_counts, device=device)
     if not torch.equal(counts, expected):
         raise RuntimeError(f'Actual task coverage differs: {counts.tolist()} != {expected.tolist()}')

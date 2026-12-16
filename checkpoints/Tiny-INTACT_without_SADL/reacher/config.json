@@ -1,0 +1,72 @@
+{
+  "_target_": "shared_model.SharedJEPA",
+  "intent_mode": "goal_displacement",
+  "predict_residual": false,
+  "actor_warmstart": true,
+  "encoder_sdpa_layers": "all_flash",
+  "predictor_sdpa_backend": "flash",
+  "encoder": {
+    "_target_": "stable_pretraining.backbone.utils.vit_hf",
+    "size": "tiny",
+    "patch_size": 14,
+    "image_size": 224,
+    "pretrained": false,
+    "use_mask_token": false
+  },
+  "predictor": {
+    "_target_": "module.ARPredictor",
+    "num_frames": 3,
+    "input_dim": 192,
+    "hidden_dim": 192,
+    "output_dim": 192,
+    "depth": 6,
+    "heads": 16,
+    "mlp_dim": 2048,
+    "dim_head": 64,
+    "dropout": 0.1,
+    "emb_dropout": 0.0
+  },
+  "action_encoder": {
+    "_target_": "module.Embedder",
+    "input_dim": 25,
+    "emb_dim": 192
+  },
+  "intent_actor": {
+    "_target_": "module.IntentActionActor",
+    "feature_layout": "four_slot",
+    "embed_dim": 192,
+    "action_emb_dim": 192,
+    "action_dim": 25,
+    "hidden_dim": 1024,
+    "depth": 3,
+    "dropout": 0.0,
+    "min_log_std": -5.0,
+    "max_log_std": 2.0
+  },
+  "projector": {
+    "_target_": "module.MLP",
+    "input_dim": 192,
+    "output_dim": 192,
+    "hidden_dim": 2048,
+    "norm_fn": {
+      "_target_": "torch.nn.BatchNorm1d",
+      "_partial_": true
+    }
+  },
+  "pred_proj": {
+    "_target_": "module.MLP",
+    "input_dim": 192,
+    "output_dim": 192,
+    "hidden_dim": 2048,
+    "norm_fn": {
+      "_target_": "torch.nn.BatchNorm1d",
+      "_partial_": true
+    }
+  },
+  "task_action_dim": 10,
+  "downstream": "transformer_mlp",
+  "core_depth": 2,
+  "core_heads": 4,
+  "actor_hidden": 576,
+  "actor_experts": 4
+}

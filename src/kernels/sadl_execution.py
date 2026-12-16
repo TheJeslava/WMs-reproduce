@@ -154,7 +154,8 @@ def configure_whole_encoder(model, *, replay='none', cuda_graphs=True, autotune=
                             bf16_residual=False, attention='native', precision_casts=True,
                             retained_layers=(), checkpoint_group_size=1, save_norm=False,
                             packed_qkv=False, frame_group_size=0, retention_policy='none',
-                            retain_norm_statistics=False, compile_group_size=0):
+                            retain_norm_statistics=False, compile_group_size=0,
+                            compile_encoder=True):
     """Compile the dropout-free transformer as one graph with explicit replay policy."""
     from functools import partial
     from infra_execution_shared import _cls_tail_forward, _save_attention, _save_compute
@@ -325,7 +326,9 @@ def configure_whole_encoder(model, *, replay='none', cuda_graphs=True, autotune=
     compile_options = {
         'emulate_precision_casts': precision_casts, 'fallback_random': True,
         'triton.cudagraphs': cuda_graphs, 'max_autotune': autotune}
-    if compile_group_size:
+    if not compile_encoder:
+        compiled = blocks
+    elif compile_group_size:
         segments = [torch.compile(partial(block_stack, start=start,
                     stop=min(start + compile_group_size, len(groups))),
                     dynamic=False, fullgraph=True, options=compile_options)

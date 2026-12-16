@@ -34,6 +34,9 @@ def cells(seeds=(3072, 3073, 3074)):
                 result[name] = dict(COMMON, id=name, seed=seed, objective=objective, tasks=[task],
                                     sampling='balanced', downstream='transformer_mlp',
                                     epoch='largest_task_once_with_smaller_task_repeats')
+    # Local requested reproduction: same INTACT four-task recipe with SADL
+    # omitted and one GPU carrying the 64-window global batch.
+    result['INTACT_4T_S3072'].update(world_size=1, micro_batch=64, global_batch=64, sadl_weight=0.0)
     return result
 
 

@@ -1,9 +1,0 @@
-{
-  "cell": "INTACT_4T_S1895",
-  "optimizer_steps": 22782,
-  "total_windows": 5832000,
-  "elapsed_seconds": 61440.30761065602,
-  "export_dir": "/wm/INTACT-SADL/training/20261203_five_seed_batch256/train/INTACT_4T_S1895/exports",
-  "pbn": false,
-  "parameter_ema": false
-}

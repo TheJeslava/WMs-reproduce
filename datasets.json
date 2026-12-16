@@ -1,18 +1,14 @@
 {
   "pusht": {
-    "train": "/wm/INTACT-SADL/hf/datasets/pusht_expert_train.h5",
-    "evaluation": "/wm/INTACT-SADL/hf/datasets/pusht_expert_train.h5"
+    "train": "datasets/pusht_expert_train.h5"
   },
   "cube": {
-    "train": "/wm/INTACT-SADL/hf/datasets/cube_single_expert.h5",
-    "evaluation": "/wm/INTACT-SADL/hf/datasets/cube_single_expert.h5"
+    "train": "datasets/cube_single_expert.h5"
   },
   "reacher": {
-    "train": "/wm/INTACT-SADL/hf/datasets/reacher.h5",
-    "evaluation": "/wm/INTACT-SADL/hf/datasets/reacher.h5"
+    "train": "datasets/reacher.h5"
   },
   "tworoom": {
-    "train": "/wm/INTACT-SADL/hf/datasets/tworoom.h5",
-    "evaluation": "/wm/INTACT-SADL/hf/datasets/tworoom.h5"
+    "train": "datasets/tworoom.h5"
   }
 }
